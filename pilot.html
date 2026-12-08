@@ -19,15 +19,20 @@
       <h1>Discuss a pilot.</h1>
       <p class="pilot-intro">Tell us about your work and what you would like to explore with ALIRIM.</p>
 
-      <!-- DELIVERY: FormSubmit forwards requests to the address in action.
-           The recipient must activate the form using the email sent after its first submission.
+      <!-- DELIVERY: FormSubmit forwards requests to the address in action (pilot.js sends them
+           without leaving the page and offers a prefilled email if delivery fails).
+           The recipient must activate the form using the email sent after its first submission;
+           check spam/quarantine for "FormSubmit". After activation, the address in action and
+           data-recipient may be replaced by the random alias FormSubmit provides.
            Keep name attributes: they determine which answers appear in the email.
            Keep the default CAPTCHA enabled to reduce spam. -->
-      <form class="pilot-form" action="https://formsubmit.co/amerifar@ualberta.ca" method="POST">
+      <form class="pilot-form" action="https://formsubmit.co/amerifar@ualberta.ca" method="POST" data-recipient="amerifar@ualberta.ca">
         <input type="hidden" name="_subject" value="ALIRIM — New pilot request">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_next" value="https://aliameri75.github.io/alirim-website/pilot-request-sent.html">
         <input type="hidden" name="_url" value="https://aliameri75.github.io/alirim-website/pilot.html">
+        <!-- Spam trap: people never see or fill this field. -->
+        <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-grid">
           <div class="field">
             <label for="pilot-name">Full name</label>
@@ -53,9 +58,11 @@
         <p class="form-note">All fields are required. Please do not include confidential pipeline data.</p>
         <label class="consent"><input name="contact_consent" type="checkbox" value="Yes — contact me about this pilot enquiry" required><span>I agree to share these details with ALIRIM so the team can contact me about my enquiry. FormSubmit processes the form to deliver it by email. <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener">Privacy information ↗</a></span></label>
         <button class="button" type="submit">Send Pilot Request →</button>
-        <p class="form-note">Your request will be sent to amerifar@ualberta.ca. You may be asked to complete a spam-protection check.</p>
+        <div id="pilot-status" class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        <p class="form-note">Your request will be sent to amerifar@ualberta.ca.</p>
       </form>
       <p class="form-note">Prefer email? <a href="mailto:amerifar@ualberta.ca?subject=ALIRIM%20pilot%20enquiry">Contact amerifar@ualberta.ca</a>.</p>
     </main>
+    <script src="pilot.js?v=20261208"></script>
   </body>
 </html>
