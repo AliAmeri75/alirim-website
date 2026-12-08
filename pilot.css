@@ -19,8 +19,8 @@
 .field input:focus,.field textarea:focus{outline:2px solid var(--green);outline-offset:2px}
 .field input::placeholder,.field textarea::placeholder{color:#92a498}
 
-.honey{position:absolute;left:-10000px;width:1px;height:1px;opacity:0}
-.form-status{margin-top:1rem;padding:1rem 1.1rem;border-radius:12px;line-height:1.5}
-.form-status.error{background:rgba(214,69,69,.12);border:1px solid rgba(214,69,69,.45)}
-.form-status .button.small{display:block;width:fit-content;margin:.7rem 0 .2rem;padding:.55rem 1rem;font-size:.95rem}
-.form-status .form-note{display:block;margin-top:.3rem}
+.form-status{margin-top:1rem;padding:1rem 1.1rem;border-radius:12px;line-height:1.6;background:rgba(103,168,123,.12);border:1px solid rgba(103,168,123,.5)}
+.status-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0 .3rem}
+.form-status .button.small{padding:.55rem 1rem;font-size:.92rem;margin:0;cursor:pointer}
+.form-status .button.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.form-status .form-note{display:block;margin:.4rem 0 0}

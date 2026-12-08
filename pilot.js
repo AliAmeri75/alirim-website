@@ -1,22 +1,14 @@
-// Pilot form: send through FormSubmit without leaving the page, show a clear
-// result, and fall back to a prefilled email if the service cannot deliver.
+// Pilot form that needs no outside service: it writes the request as an email
+// in the visitor's own email app, addressed to ALIRIM, ready to send.
 (function () {
   const form = document.querySelector('.pilot-form');
-  if (!form || !window.fetch) return;            // no JS: the normal form post still works
-  const status = document.getElementById('pilot-status');
-  const button = form.querySelector('button[type="submit"]');
-  const recipient = form.dataset.recipient;
-  const endpoint = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+  if (!form) return;
+  const panel = document.getElementById('pilot-status');
+  const to = form.dataset.recipient;
+  const subject = 'ALIRIM pilot request';
 
-  function show(kind, html) {
-    status.className = 'form-status ' + kind;
-    status.innerHTML = html;
-    status.hidden = false;
-    status.focus();
-  }
-
-  function mailtoLink(data) {
-    const lines = [
+  function requestText(data) {
+    return [
       'Name: ' + data.get('name'),
       'Job title / role: ' + data.get('job_title'),
       'Organisation: ' + data.get('company'),
@@ -24,44 +16,44 @@
       '',
       'What I would like to explore:',
       data.get('message'),
-    ];
-    return 'mailto:' + recipient + '?subject=' + encodeURIComponent('ALIRIM pilot request') +
-      '&body=' + encodeURIComponent(lines.join('\n'));
+      '',
+      'Sent from the ALIRIM website pilot form.',
+    ].join('\n');
   }
 
-  function fallback(data, reason) {
-    show('error',
-      '<strong>Your request could not be sent automatically.</strong> ' + reason +
-      ' <a class="button small" href="' + mailtoLink(data) + '">Send it by email instead →</a>' +
-      '<span class="form-note">Your answers are filled in for you; just press Send in your email app.</span>');
+  function links(body) {
+    const s = encodeURIComponent(subject), b = encodeURIComponent(body), t = encodeURIComponent(to);
+    return {
+      mail: 'mailto:' + to + '?subject=' + s + '&body=' + b,
+      gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=' + t + '&su=' + s + '&body=' + b,
+      outlook: 'https://outlook.office.com/mail/deeplink/compose?to=' + t + '&subject=' + s + '&body=' + b,
+    };
   }
 
-  form.addEventListener('submit', async function (event) {
-    if (!form.checkValidity()) return;           // let the browser show what is missing
+  form.addEventListener('submit', function (event) {
+    if (!form.checkValidity()) return;          // the browser shows what is missing
     event.preventDefault();
-    const data = new FormData(form);
-    if (data.get('_honey')) return;              // spam bot
-    button.disabled = true;
-    button.textContent = 'Sending…';
-    try {
-      const response = await fetch(endpoint, {
-        method: 'POST', body: data, headers: { Accept: 'application/json' },
-      });
-      const result = await response.json().catch(() => ({}));
-      const ok = response.ok && (result.success === true || result.success === 'true');
-      if (ok) {
-        window.location.href = form.querySelector('[name="_next"]').value;
-        return;
+    const body = requestText(new FormData(form));
+    const link = links(body);
+    panel.innerHTML =
+      '<strong>Almost done: your email is ready.</strong> Your email app should open with your request ' +
+      'written and addressed to ' + to + '. Please press <em>Send</em> there.' +
+      '<span class="status-actions">' +
+      '<a class="button small" href="' + link.mail + '">Open my email app</a>' +
+      '<a class="button small secondary" href="' + link.gmail + '" target="_blank" rel="noopener">Use Gmail</a>' +
+      '<a class="button small secondary" href="' + link.outlook + '" target="_blank" rel="noopener">Use Outlook</a>' +
+      '<button class="button small secondary" type="button" data-copy>Copy my request</button></span>' +
+      '<span class="form-note">No email app? Copy your request and send it to <a href="mailto:' + to + '">' + to + '</a>.</span>';
+    panel.hidden = false;
+    panel.focus();
+    panel.querySelector('[data-copy]').addEventListener('click', async function () {
+      try {
+        await navigator.clipboard.writeText('To: ' + to + '\nSubject: ' + subject + '\n\n' + body);
+        this.textContent = 'Copied ✓';
+      } catch (error) {
+        this.textContent = 'Copy not available';
       }
-      const message = String(result.message || '');
-      fallback(data, /activat/i.test(message)
-        ? 'The form is waiting for the site owner to activate it.'
-        : 'The form service did not accept it' + (message ? ' (' + message.replace(/[<>]/g, '') + ')' : '') + '.');
-    } catch (error) {
-      fallback(data, 'The form service could not be reached.');
-    } finally {
-      button.disabled = false;
-      button.textContent = 'Send Pilot Request →';
-    }
+    });
+    window.location.href = link.mail;
   });
 })();
