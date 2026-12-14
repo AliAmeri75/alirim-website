@@ -73,3 +73,9 @@ header{background:#050706f2}
 .download-steps code{display:inline-block;margin-top:6px;background:var(--mint);border:1px solid var(--line);border-radius:4px;padding:3px 7px;font-size:12px;color:var(--ink);word-break:break-all}
 .download-section>.micro{margin-top:22px}
 @media(max-width:650px){.download-grid{grid-template-columns:1fr}.download-card{padding:24px}}
+.download-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.step-number{font-size:11px;letter-spacing:1.5px;color:var(--green);font-weight:700}
+.download-grid.three .download-card h3{margin:14px 0 6px}
+.download-grid.three .download-card>p{margin:0}
+.download-section>.actions{margin-top:30px}
+@media(max-width:650px){.download-grid.three{grid-template-columns:1fr}}

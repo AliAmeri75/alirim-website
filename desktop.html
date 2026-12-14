@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Request the ALIRIM desktop version, shared with evaluation partners under a non-disclosure agreement.">
+    <title>Request the Desktop Version | ALIRIM</title>
+    <link rel="stylesheet" href="style.css?v=20261105-dark">
+    <link rel="stylesheet" href="pilot.css?v=20261214">
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./" aria-label="ALIRIM home"><span class="brand-icon">A</span> ALIRIM</a>
+      <a class="text-link" href="./#desktop">← Back to ALIRIM</a>
+    </header>
+    <main class="pilot-page">
+      <!-- DESKTOP REQUEST: same email-based form as pilot.html (pilot.js), no outside service. -->
+      <p class="eyebrow">RUN ALIRIM ON YOUR OWN COMPUTER</p>
+      <h1>Request the desktop version.</h1>
+      <p class="pilot-intro">The desktop version runs ALIRIM entirely on your computer, so your inspection data stay with you. It is shared with pilot and evaluation partners under a non-disclosure and evaluation agreement. Tell us a little about you and we will send the agreement; after it is signed you receive a private download link.</p>
+
+      <form class="pilot-form" action="mailto:amerifar@ualberta.ca?subject=ALIRIM%20desktop%20version%20request" method="post" enctype="text/plain"
+            data-recipient="amerifar@ualberta.ca" data-subject="ALIRIM desktop version request" data-source="the ALIRIM website desktop request form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="desk-name">Full name</label>
+            <input id="desk-name" name="name" type="text" autocomplete="name" maxlength="150" required>
+          </div>
+          <div class="field">
+            <label for="desk-title">Job title / role</label>
+            <input id="desk-title" name="job_title" type="text" autocomplete="organization-title" maxlength="150" required>
+          </div>
+          <div class="field">
+            <label for="desk-company">Company / university / organisation</label>
+            <input id="desk-company" name="company" type="text" autocomplete="organization" maxlength="200" required>
+          </div>
+          <div class="field">
+            <label for="desk-email">Email address</label>
+            <input id="desk-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          </div>
+          <div class="field">
+            <label for="desk-os">Computer</label>
+            <select id="desk-os" name="computer" required>
+              <option value="" selected disabled>Choose…</option>
+              <option>Windows 10 or 11</option>
+              <option>Mac with Apple silicon (M1–M4)</option>
+              <option>Both Windows and Mac</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="desk-users">Number of users</label>
+            <select id="desk-users" name="users" required>
+              <option value="" selected disabled>Choose…</option>
+              <option>1</option>
+              <option>2–5</option>
+              <option>6–20</option>
+              <option>More than 20</option>
+            </select>
+          </div>
+          <div class="field full-width">
+            <label for="desk-message">How would you like to use ALIRIM?</label>
+            <textarea id="desk-message" name="message" rows="5" maxlength="5000" placeholder="For example: evaluate it on a past inspection, teaching, a research project." required></textarea>
+          </div>
+        </div>
+        <p class="form-note">All fields are required. Please do not include confidential pipeline data.</p>
+        <label class="consent"><input id="desk-nda" name="nda" type="checkbox" value="Yes" required data-include data-label="Willing to sign a non-disclosure and evaluation agreement"><span>I understand the desktop version is shared under a non-disclosure and evaluation agreement, and I am willing to review and sign one.</span></label>
+        <label class="consent"><input name="contact_consent" type="checkbox" value="Yes" required><span>I agree that ALIRIM may use these details to contact me about my request. Your request is sent from your own email account; nothing is stored on this website.</span></label>
+        <button class="button" type="submit">Prepare my request email →</button>
+        <div id="pilot-status" class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        <p class="form-note">Pressing the button opens your email with the request written for you. Just press Send.</p>
+      </form>
+      <p class="form-note">Prefer to try ALIRIM first? The <a href="https://pipeline-integrity-research.streamlit.app/" target="_blank" rel="noopener">free web version</a> is open to everyone.</p>
+    </main>
+    <script src="pilot.js?v=20261214"></script>
+  </body>
+</html>

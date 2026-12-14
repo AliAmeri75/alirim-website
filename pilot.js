@@ -5,20 +5,25 @@
   if (!form) return;
   const panel = document.getElementById('pilot-status');
   const to = form.dataset.recipient;
-  const subject = 'ALIRIM pilot request';
+  const subject = form.dataset.subject || 'ALIRIM pilot request';
+  const source = form.dataset.source || 'the ALIRIM website pilot form';
 
+  // Every named field, in page order, with its visible label. Checkboxes are listed
+  // only when they carry data-include (for example, agreeing to an NDA).
   function requestText(data) {
-    return [
-      'Name: ' + data.get('name'),
-      'Job title / role: ' + data.get('job_title'),
-      'Organisation: ' + data.get('company'),
-      'Email: ' + data.get('email'),
-      '',
-      'What I would like to explore:',
-      data.get('message'),
-      '',
-      'Sent from the ALIRIM website pilot form.',
-    ].join('\n');
+    const lines = [];
+    for (const field of form.elements) {
+      if (!field.name || field.type === 'submit' || field.type === 'button') continue;
+      if (field.type === 'checkbox' && !('include' in field.dataset)) continue;
+      const label = form.querySelector('label[for="' + field.id + '"]');
+      const name = field.dataset.label || (label ? label.textContent.trim() : field.name);
+      const value = field.type === 'checkbox' ? (field.checked ? 'Yes' : 'No') : data.get(field.name);
+      const sep = /[?:]$/.test(name) ? ' ' : ': ';
+      if (field.tagName === 'TEXTAREA') lines.push('', name.replace(/:$/, '') + (sep === ' ' ? '' : ':'), value);
+      else lines.push(name + sep + value);
+    }
+    lines.push('', 'Sent from ' + source + '.');
+    return lines.join('\n');
   }
 
   function links(body) {
