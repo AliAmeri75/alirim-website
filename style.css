@@ -60,3 +60,16 @@ header{background:#050706f2}
 @media(min-width:651px) and (max-width:1200px){header{padding-inline:3%;gap:15px}header .brand{min-width:220px}nav{gap:11px;font-size:12px}nav .button.small{padding:10px}}
 @media(max-width:1050px){header .menu{display:block;border:1px solid var(--line);background:#101613;color:var(--ink);border-radius:4px;font-size:12px;padding:8px 12px}header nav{display:none;position:absolute;top:92px;left:0;right:0;background:#0d120f;border-bottom:1px solid var(--line);padding:25px 6%;flex-direction:column;align-items:stretch}header nav.open{display:flex}}
 @media(max-width:650px){header nav{top:76px}.publication-grid{grid-template-columns:1fr}.publication-card{padding:23px}.publication-card h3{font-size:18px}}
+
+/* DOWNLOAD — standalone desktop version. */
+.download-section{border-top:1px solid var(--line)}
+.download-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.download-card{background:#0d120f;border:1px solid var(--line);border-radius:12px;padding:30px}
+.download-card h3{margin:0 0 4px}
+.download-card>p{color:var(--muted);font-size:14px;margin:0 0 22px}
+.download-steps{color:var(--muted);font-size:13px;padding-left:18px;margin:24px 0 0}
+.download-steps li{margin-bottom:8px}
+.download-steps strong{color:var(--ink)}
+.download-steps code{display:inline-block;margin-top:6px;background:var(--mint);border:1px solid var(--line);border-radius:4px;padding:3px 7px;font-size:12px;color:var(--ink);word-break:break-all}
+.download-section>.micro{margin-top:22px}
+@media(max-width:650px){.download-grid{grid-template-columns:1fr}.download-card{padding:24px}}
