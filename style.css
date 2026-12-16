@@ -170,6 +170,29 @@ nav a:not(.button):hover:after{transform:scaleX(1)}
 .research-in-progress summary{cursor:pointer;font-family:var(--head);font-weight:700;color:var(--brand)}
 .research-in-progress li{margin-block:10px}
 
+/* Research tracks: numbered lists of papers, one column per area */
+.research-tracks{display:grid;grid-template-columns:1.45fr 1fr;gap:26px;align-items:start}
+.track{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 28px 22px;box-shadow:var(--shadow)}
+.track-head{display:flex;gap:16px;align-items:flex-start;padding-bottom:18px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.track-label{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--brand);color:#fff;font-family:var(--head);font-weight:800;font-size:18px}
+.track-head h3{margin:0 0 4px}
+.track-head p{margin:0;color:var(--muted);font-size:14px}
+.paper-list{list-style:none;margin:0;padding:0}
+.paper-list li{border-bottom:1px solid #EEF2F6}
+.paper-list li:last-child{border-bottom:0}
+.paper-row{display:flex;align-items:center;gap:16px;padding:14px 8px;border-radius:8px;transition:background .15s}
+a.paper-row:hover{background:#F1F7FD}
+a.paper-row:hover .paper-title{color:var(--blue)}
+.paper-num{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#EAF3FB;color:var(--blue);font-family:var(--head);font-weight:800;font-size:13px}
+.paper-text{flex:1;display:flex;flex-direction:column;gap:2px}
+.paper-title{font-family:var(--head);font-weight:700;color:var(--brand);font-size:16px;line-height:1.35}
+.paper-meta{color:var(--muted);font-size:13px}
+.paper-go{flex:none;color:var(--blue);font-weight:800;font-size:18px}
+.paper-status{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.track-note{margin:14px 8px 0;font-size:13px;color:var(--muted)}
+.validation-section .micro{margin-top:18px}
+@media(max-width:900px){.research-tracks{grid-template-columns:1fr}.track{padding:22px 18px 16px}}
+
 /* 07 Team (light grey) */
 .team-section{background:var(--paper)}
 .team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
