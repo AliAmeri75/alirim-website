@@ -88,7 +88,7 @@ nav a:not(.button):hover:after{transform:scaleX(1)}
 .stats{background:var(--brand);color:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:0 6%}
 .stats div{padding:34px 26px;border-left:1px solid rgba(255,255,255,.14)}
 .stats div:last-child{border-right:1px solid rgba(255,255,255,.14)}
-.stats strong{display:block;font-family:var(--head);font-size:clamp(30px,3vw,42px);font-weight:800;color:#fff;line-height:1.1}
+.stats strong{display:block;font-family:var(--head);font-size:clamp(26px,2.4vw,36px);font-weight:800;color:#fff;line-height:1.1}
 .stats span{display:block;margin-top:8px;font-size:14px;color:#C9D7E6}
 
 /* Questions strip (white) */
@@ -272,7 +272,8 @@ footer small{width:100%;padding-top:20px;border-top:1px solid rgba(255,255,255,.
   .hero{padding:80px 6% 90px;min-height:0}
   .hero:before{background:linear-gradient(180deg,rgba(11,31,51,.94),rgba(15,42,74,.86))}
   .hero .lead{font-size:18px}
-  .stats div{padding:24px 16px}
+  .stats div{padding:24px 14px}
+  .stats strong{font-size:20px;white-space:nowrap}
   .book-art{min-height:360px}
   .book-art h3{font-size:32px}
   footer{gap:16px}
